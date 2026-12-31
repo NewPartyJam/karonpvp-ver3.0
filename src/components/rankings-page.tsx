@@ -34,7 +34,6 @@ import {
   modeEntries,
   rankLevel,
   rankTitle,
-  tierEntries,
   warRanked,
   tierLevel,
   type Category,
@@ -341,7 +340,7 @@ function OverallList({
             </span>
           </span>
           <span className="hg-chips">
-            {tierEntries(player).map(({ mode, result: r }) => {
+            {modeEntries(player).map(({ mode, result: r }) => {
               return (
                 <span
                   key={mode.id}
@@ -555,26 +554,54 @@ function NationDetail({ stats, onSelect }: { stats: NationStats; onSelect: (p: P
 
       <h3 className="hg-profile-h">メンバー（{stats.members.length + stats.unknown.length}人）</h3>
       <ul className="hg-member-list">
-        {stats.members.map((p) => (
-          <li key={p.name}>
-            <button type="button" onClick={() => onSelect(p)}>
-              <PixelAvatar name={p.name} size={28} className="hg-avatar" />
-              <span className="hg-member-text">
-                <strong>{p.name}</strong>
-                <small>
-                  {p.points} pt ・ 侵略数 {p.ffa.kills.toLocaleString('ja-JP')}回
-                </small>
-              </span>
-              <RegionBadge region={p.region} />
-            </button>
-          </li>
-        ))}
-        {stats.unknown.map((m) => (
-          <li key={m} className="hg-member-unknown">
-            <span>{m}</span>
-            <small>選手未登録</small>
-          </li>
-        ))}
+        {stats.roster.map((m) => {
+          const role = m.captain ? 'is-captain' : m.ace ? 'is-ace' : ''
+          const badges = (
+            <>
+              {m.captain && (
+                <span className="hg-role captain">
+                  <RankEmblem points={250} size={16} />
+                  キャプテン
+                </span>
+              )}
+              {m.ace && (
+                <span className="hg-role ace">
+                  <RankEmblem points={80} size={16} />
+                  エース
+                </span>
+              )}
+            </>
+          )
+          if (!m.player) {
+            return (
+              <li key={m.name} className={`hg-member-unknown ${role}`}>
+                <span className="hg-member-name">
+                  {m.name}
+                  {badges}
+                </span>
+                <small>選手未登録</small>
+              </li>
+            )
+          }
+          const p = m.player
+          return (
+            <li key={m.name} className={role}>
+              <button type="button" onClick={() => onSelect(p)}>
+                <PixelAvatar name={p.name} size={28} className="hg-avatar" />
+                <span className="hg-member-text">
+                  <span className="hg-member-name">
+                    <strong>{p.name}</strong>
+                    {badges}
+                  </span>
+                  <small>
+                    {p.points} pt ・ 侵略数 {p.ffa.kills.toLocaleString('ja-JP')}回
+                  </small>
+                </span>
+                <RegionBadge region={p.region} />
+              </button>
+            </li>
+          )
+        })}
       </ul>
     </>
   )

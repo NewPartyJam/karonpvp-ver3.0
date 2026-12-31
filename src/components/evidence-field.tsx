@@ -178,7 +178,7 @@ export function EvidenceFields({
           value={achievements}
           rows={4}
           maxLength={2000}
-          placeholder={'例：\nSwettyMC（総合LT1）に4-3で勝利した\nHruka657とlevelJP5087を2人同時に相手して勝利した'}
+          placeholder={'例：\nHT1のプレイヤーに4-3で勝利した\nLT2のプレイヤー2人を同時に相手して勝利した'}
           onChange={(e) => onAchievements(e.target.value)}
         />
       </div>

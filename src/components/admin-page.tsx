@@ -1266,7 +1266,9 @@ function NationsTab() {
               </span>
               <div className="min-w-0">
                 <strong className="block truncate">{n.name}</strong>
-                <span className="text-muted-foreground">メンバー {n.members.length}人</span>
+                <span className="text-muted-foreground">
+                  メンバー {n.members.length}人{n.captain && ` ・ キャプテン ${n.captain}`}
+                </span>
               </div>
             </div>
             <div className="flex gap-2">
@@ -1304,6 +1306,7 @@ function NationEditor({
   const [color, setColor] = useState(existing?.color ?? '#e8b43c')
   const [link, setLink] = useState(existing?.link ?? '')
   const [members, setMembers] = useState((existing?.members ?? []).join('\n'))
+  const [captain, setCaptain] = useState(existing?.captain ?? '')
   const [flag, setFlag] = useState<File | null>(null)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
@@ -1336,6 +1339,7 @@ function NationEditor({
             .split(/[\n,、]+/)
             .map((m) => m.trim())
             .filter(Boolean),
+          captain,
         },
       })
       if (flag) {
@@ -1387,6 +1391,27 @@ function NationEditor({
           <div className="grid gap-2">
             <Label htmlFor="n-members">メンバー（MCID。1行に1人）</Label>
             <Textarea id="n-members" value={members} rows={6} onChange={(e) => setMembers(e.target.value)} />
+          </div>
+          <div className="grid gap-2">
+            <Label htmlFor="n-captain">キャプテン（国王など。メンバーの中から1人）</Label>
+            <select
+              id="n-captain"
+              value={captain}
+              onChange={(e) => setCaptain(e.target.value)}
+              className="h-9 rounded-md border bg-background px-2 text-sm"
+            >
+              <option value="">なし</option>
+              {members
+                .split(/[\n,、]+/)
+                .map((m) => m.trim())
+                .filter(Boolean)
+                .map((m) => (
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
+                ))}
+            </select>
+            <p className="text-xs text-muted-foreground">エースは、メンバーの中で一番ptが高い人が、自動で表示されます。</p>
           </div>
           {error && (
             <p role="alert" className="text-sm text-destructive">
