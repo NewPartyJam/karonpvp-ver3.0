@@ -1407,12 +1407,15 @@ async function route(request: Request): Promise<Response> {
           color: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'アバターカラーを選んでください'),
           link: z.union([z.literal(''), linkSchema]).default(''),
           members: z.array(z.string().trim().regex(/^[A-Za-z0-9 ]{1,16}$/, 'メンバーのMCIDが正しくありません')).max(200),
+          captain: z.string().trim().max(16).default(''),
         }),
       )
       const existing = b.id ? await get<Nation & { flagType?: string }>('nations', b.id) : null
       if (b.id && !existing) throw new HttpError(404, '国家が見つかりません')
       const id = existing?.id ?? newId()
       const members = [...new Map(b.members.map((m) => [norm(m), m])).values()]
+      const captain = members.find((m) => norm(m) === norm(b.captain))
+      if (b.captain && !captain) throw new HttpError(400, 'キャプテンは、メンバーの中から選んでください')
       await put('nations', id, {
         ...(existing ?? { hasFlag: false }),
         id,
@@ -1420,6 +1423,7 @@ async function route(request: Request): Promise<Response> {
         color: b.color,
         link: b.link || undefined,
         members,
+        captain,
       })
       return json({ id })
     }
