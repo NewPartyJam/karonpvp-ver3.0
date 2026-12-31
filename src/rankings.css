@@ -507,3 +507,18 @@ body {
 .hg-member-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
 .hg-member-text small { color: #8896ac; font-size: 12px; }
 .hg-member-unknown { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border: 2px dashed var(--hg-border); border-radius: 12px; color: #8896ac; }
+
+/* ランキングの行では、国旗の枠（アバターカラー）を細くする */
+.hg-podium .hg-flag { border-width: 2px; }
+
+/* 国家のメンバー: キャプテン > エース > メンバー */
+.hg-role {
+  display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 1px 8px 1px 4px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; line-height: 18px; white-space: nowrap;
+}
+.hg-role .hg-emblem { width: 16px; height: 16px; }
+.hg-role.captain { background: #4a3d1c; color: #ffe27a; }
+.hg-role.ace { background: #5b2238; color: #ffb3c8; }
+.hg-member-list li.is-captain button { border-color: #8a6d1f; background: linear-gradient(90deg, rgba(232, 180, 60, .14), transparent 70%), var(--hg-row); }
+.hg-member-list li.is-ace button { border-color: #8a2f4d; background: linear-gradient(90deg, rgba(255, 105, 150, .12), transparent 70%), var(--hg-row); }
+.hg-member-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
